@@ -1,9 +1,11 @@
+import { desk } from "./desk/index.js";
 import express from "express";
 import { handle } from "./policy.js";
 
 export function createApp() {
   const app = express();
   app.use(express.json());
+  app.use("/api", desk);
   app.get("/health", (_req, res) => {
     res.json({ ok: true, service: "queue-whisper" });
   });
